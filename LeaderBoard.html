@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard LINK 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      align-items: flex-start;
+      gap: 50px; /* jarak antara logo dan leaderboard */
+    }
+    .leaderboard {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 500px;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #007BFF;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f0f0f0;
+    }
+    .rank {
+      font-weight: bold;
+      text-align: center;
+    }
+    .logo {
+      width: 150px; /* ukuran logo, bisa diubah */
+      height: auto;
+      align-self: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo kiri -->
+    <img src="logo_kiri.jpg" alt="Logo Kiri" class="logo">
+
+    <!-- Leaderboard -->
+    <div class="leaderboard">
+      <h2>🏆 Leaderboard LINK 2025</h2>
+      <table id="leaderboardTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>Point</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- data akan diisi dengan JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Logo kanan -->
+    <img src="logo_kanan.jpg" alt="Logo Kanan" class="logo">
+  </div>
+
+  <script>
+    // Data 20 peserta (contoh)
+    const peserta = [
+      { nama: "M1", poin: 42 },
+      { nama: "M2", poin: 38 },
+      { nama: "M3", poin: 55 },
+      { nama: "M4", poin: 47 },
+      { nama: "M5", poin: 33 },
+      { nama: "M6", poin: 50 },
+      { nama: "M7", poin: 28 },
+      { nama: "M8", poin: 41 },
+      { nama: "M9", poin: 44 },
+      { nama: "M10", poin: 36 },
+      { nama: "M11", poin: 52 },
+      { nama: "M12", poin: 39 },
+      { nama: "M13", poin: 49 },
+      { nama: "M14", poin: 35 },
+      { nama: "M15", poin: 46 },
+      { nama: "M16", poin: 40 },
+      { nama: "M17", poin: 32 },
+      { nama: "M18", poin: 48 },
+      { nama: "M19", poin: 37 },
+      { nama: "M20", poin: 45 }
+    ];
+
+    // Urutkan dari poin tertinggi
+    peserta.sort((a, b) => b.poin - a.poin);
+
+    const tbody = document.querySelector("#leaderboardTable tbody");
+
+    peserta.forEach((p, index) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="rank">${index + 1}</td>
+        <td>${p.nama}</td>
+        <td>${p.poin}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
